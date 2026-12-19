@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L’Ajal protège de la mort | Documentaire sur le Pr. Youssef Bouabdallah</title>
+<meta name="description" content="« L’Ajal protège de la mort » : documentaire testimonial sur les cinq missions humanitaires du Pr. Youssef Bouabdallah, chirurgien pédiatre au CHU Hassan II de Fès, à Gaza (2008-2025).">
+<meta name="theme-color" content="#0e1a22">
+
+<!-- Aperçu lors du partage (WhatsApp, Facebook, LinkedIn...) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="L’Ajal protège de la mort">
+<meta property="og:description" content="Documentaire testimonial sur les cinq missions humanitaires du Pr. Youssef Bouabdallah à Gaza (2008-2025).">
+<!-- Après le déploiement, ajoutez l'URL COMPLÈTE d'une image (1200x630) :
+<meta property="og:image" content="https://votre-site.vercel.app/media/photos/cover.jpg"> -->
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e1a22'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23d2b46a' font-family='Georgia,serif'%3EA%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,600;1,6..72,300;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Indique que JavaScript fonctionne (sinon tout le contenu reste visible sans animation) -->
+<script>document.documentElement.classList.add("js")</script>
+
+<style>
+/* =========================================================
+   1. VARIABLES
+   ========================================================= */
+:root{
+  --bg:#0e1a22;
+  --bg2:#15252f;
+  --bg3:#1b2f3b;
+  --ink:#eeebe3;
+  --mute:#93a7b2;
+  --gold:#d2b46a;
+  --gold-soft:rgba(210,180,106,.14);
+  --line:rgba(157,176,186,.16);
+  --red:#c4533f;
+
+  --serif:"Newsreader",Georgia,serif;
+  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --arabic:"Amiri","Traditional Arabic",serif;
+
+  --nav-h:64px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font:400 1rem/1.65 var(--sans);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img,video,iframe,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+::selection{background:var(--gold);color:var(--bg)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[id]{scroll-margin-top:var(--nav-h)}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 1.5rem}
+
+/* Grain de pellicule sur toute la page */
+body::after{
+  content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(6) infinite;
+}
+@keyframes grain{
+  0%,100%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)}
+  60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)}
+}
+
+.skip{position:absolute;left:1rem;top:-100px;z-index:200;background:var(--gold);color:var(--bg);padding:.5rem 1rem;border-radius:4px;font-weight:600;text-decoration:none}
+.skip:focus{top:.5rem}
+
+/* Petit titre au-dessus des sections */
+.eyebrow{
+  display:flex;align-items:center;gap:.8rem;
+  font-size:.75rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:1.2rem;
+}
+.eyebrow::before{content:"";width:2.5rem;height:1px;background:currentColor}
+
+/* =========================================================
+   3. ANIMATIONS AU DÉFILEMENT
+   ========================================================= */
+.js .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal[data-delay="1"]{transition-delay:.12s}
+.js .reveal[data-delay="2"]{transition-delay:.24s}
+.js .reveal[data-delay="3"]{transition-delay:.36s}
+
+/* =========================================================
+   4. BARRE DE PROGRESSION + MENU
+   ========================================================= */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  transition:transform .5s var(--ease),background .4s,border-color .4s;
+  border-bottom:1px solid transparent;
+}
+.nav.solid{background:rgba(14,26,34,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav.hide{transform:translateY(-100%)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;height:var(--nav-h)}
+.brand{font:600 1.05rem var(--serif);text-decoration:none;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span{color:var(--gold)}
+.nav ul{display:flex;gap:2rem;list-style:none;padding:0;font-size:.85rem;flex-shrink:0;letter-spacing:.04em}
+.nav ul a{position:relative;text-decoration:none;color:var(--mute);transition:color .3s}
+.nav ul a::after{
+  content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--gold);
+  transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease);
+}
+.nav ul a:hover,.nav ul a[aria-current="true"]{color:var(--ink)}
+.nav ul a:hover::after,.nav ul a[aria-current="true"]::after{transform:scaleX(1);transform-origin:left}
+
+/* =========================================================
+   5. HERO
+   ========================================================= */
+.hero{
+  position:relative;min-height:100vh;min-height:100svh;overflow:hidden;
+  display:grid;align-content:end;padding:calc(var(--nav-h) + 3rem) 0 2.5rem;
+  isolation:isolate;
+}
+/* Lumières qui bougent lentement */
+.hero .glow{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hero .glow i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.hero .glow i:nth-child(1){width:55vw;height:55vw;background:#6b5526;top:-20%;right:-15%;animation:float1 18s ease-in-out infinite alternate}
+.hero .glow i:nth-child(2){width:45vw;height:45vw;background:#1f4a5c;bottom:-25%;left:-10%;animation:float2 22s ease-in-out infinite alternate}
+@keyframes float1{to{transform:translate(-12vw,10vh) scale(1.15)}}
+@keyframes float2{to{transform:translate(10vw,-8vh) scale(1.1)}}
+/* Projecteur qui suit la souris */
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(600px circle at var(--mx,70%) var(--my,30%),rgba(210,180,106,.10),transparent 60%);
+}
+/* Lignes verticales discrètes */
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%);
+  mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent);
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent);
+}
+
+.hero .ar{
+  font:700 clamp(2.2rem,6.5vw,4.6rem)/1.3 var(--arabic);color:var(--gold);
+  display:inline-block;
+}
+/* Titre qui monte ligne par ligne */
+.hero h1{font:300 clamp(3rem,10vw,8.5rem)/.95 var(--serif);letter-spacing:-.025em;margin:.6rem 0 0}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .line > span{display:inline-block}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.js .hero h1 .line > span{transform:translateY(105%);animation:rise 1.2s var(--ease) forwards}
+.js .hero h1 .line:nth-child(2) > span{animation-delay:.15s}
+.js .hero .fade{opacity:0;animation:fade 1.2s var(--ease) forwards;animation-delay:.55s}
+.js .hero .fade.late{animation-delay:.85s}
+@keyframes rise{to{transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+.hero-bottom{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:end;margin-top:2.5rem}
+.hero p.lead{max-width:46ch;color:var(--mute);font:300 1.2rem/1.6 var(--serif)}
+.btns{display:flex;gap:.8rem;margin-top:1.8rem;flex-wrap:wrap}
+
+.btn{
+  position:relative;overflow:hidden;isolation:isolate;
+  display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+  padding:.85rem 1.5rem;border:1px solid var(--gold);border-radius:99px;
+  background:none;color:var(--gold);
+  font:500 .92rem/1.2 var(--sans);letter-spacing:.02em;text-decoration:none;cursor:pointer;
+  transition:color .4s var(--ease);
+}
+.btn::before{
+  content:"";position:absolute;inset:0;z-index:-1;background:var(--gold);
+  transform:translateY(101%);transition:transform .45s var(--ease);
+}
+.btn:hover{color:var(--bg)}
+.btn:hover::before{transform:none}
+.btn.fill{background:var(--gold);color:var(--bg)}
+.btn.fill::before{background:var(--ink)}
+.btn svg{width:14px;height:14px;transition:transform .4s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+
+/* Chiffres clés */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.stat{padding:1.2rem 1rem 0 0}
+.stat + .stat{padding-left:1rem;border-left:1px solid var(--line)}
+.stat b{display:block;font:300 clamp(2rem,4vw,3rem)/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.stat span{font-size:.75rem;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+
+.scroll-cue{
+  position:absolute;left:50%;bottom:0;width:1px;height:3.5rem;background:var(--line);overflow:hidden;
+}
+.scroll-cue::after{content:"";position:absolute;inset:0;background:var(--gold);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+
+/* =========================================================
+   6. BANDEAU DÉFILANT
+   ========================================================= */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:1.3rem 0;background:var(--bg2)}
+.marquee-track{display:flex;width:max-content;animation:marquee 40s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{
+  font:300 italic clamp(1.4rem,3vw,2.2rem)/1 var(--serif);white-space:nowrap;padding:0 1.4rem;color:var(--mute);
+}
+.marquee span:nth-child(odd){color:var(--ink)}
+.marquee .dot{color:var(--gold);font-style:normal;padding:0}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* =========================================================
+   7. SECTIONS
+   ========================================================= */
+section{padding:clamp(4.5rem,10vw,8rem) 0;position:relative}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;margin-bottom:3rem}
+h2{font:300 clamp(2.2rem,5.5vw,4rem)/1.02 var(--serif);letter-spacing:-.02em}
+h2 em{font-style:italic;color:var(--gold)}
+.sub{color:var(--mute);max-width:48ch}
+.num{
+  position:absolute;top:clamp(3rem,7vw,6rem);right:1.5rem;
+  font:300 clamp(5rem,16vw,13rem)/1 var(--serif);color:transparent;
+  -webkit-text-stroke:1px var(--line);pointer-events:none;user-select:none;
+}
+
+/* --- Documentaire --- */
+.film{
+  position:relative;aspect-ratio:16/9;background:#081118;overflow:hidden;border-radius:4px;
+  display:grid;place-items:center;
+}
+.film iframe,.film video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
+.film-ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:2rem}
+.film-ph::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 50%,rgba(210,180,106,.10),transparent 55%),
+             repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px);
+}
+/* Coins du cadre caméra */
+.corner{position:absolute;width:28px;height:28px;border:1px solid var(--gold);opacity:.7}
+.corner.c-tl{top:18px;left:18px;border-right:0;border-bottom:0}
+.corner.c-tr{top:18px;right:18px;border-left:0;border-bottom:0}
+.corner.c-bl{bottom:18px;left:18px;border-right:0;border-top:0}
+.corner.c-br{bottom:18px;right:18px;border-left:0;border-top:0}
+.rec{position:absolute;top:24px;left:60px;display:flex;align-items:center;gap:.5rem;font:500 .72rem var(--sans);letter-spacing:.15em;color:var(--mute)}
+.rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.4s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.tc{position:absolute;bottom:22px;right:60px;font:500 .78rem ui-monospace,Menlo,monospace;color:var(--mute);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.play{
+  position:relative;width:88px;height:88px;border-radius:50%;border:1px solid var(--gold);
+  display:grid;place-items:center;margin:0 auto 1.4rem;
+}
+.play::before,.play::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--gold);animation:ring 2.8s var(--ease) infinite}
+.play::after{animation-delay:1.4s}
+@keyframes ring{from{transform:scale(1);opacity:.6}to{transform:scale(1.9);opacity:0}}
+.play svg{width:22px;height:22px;fill:var(--gold);margin-left:4px}
+.film-ph p{position:relative;color:var(--mute);font-size:.95rem;max-width:36ch}
+.film-ph strong{display:block;font:400 1.4rem var(--serif);color:var(--ink);margin-bottom:.3rem}
+
+/* --- Témoin --- */
+.about{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.about p{font:300 1.2rem/1.7 var(--serif);color:#d6d3cb;margin-bottom:1.2rem}
+.quote{
+  position:relative;margin:2.5rem 0 0;padding:2rem 0 0 2.5rem;border-top:1px solid var(--line);
+  font:300 italic clamp(1.5rem,3vw,2.1rem)/1.3 var(--serif);color:var(--ink);
+}
+.quote::before{
+  content:"“";position:absolute;left:-.3rem;top:1.2rem;
+  font:400 5rem/1 var(--serif);color:var(--gold);
+}
+.facts{border-top:1px solid var(--line)}
+.facts div{
+  display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;padding:1rem .5rem;border-bottom:1px solid var(--line);
+  transition:background .3s,padding .3s var(--ease);
+}
+.facts div:hover{background:var(--gold-soft);padding-left:1rem}
+.facts dt{color:var(--mute);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;padding-top:.15rem}
+.facts dd{font-weight:500}
+
+/* --- Structure du film --- */
+.structure{margin-top:clamp(5rem,10vw,8rem)}
+/* Barre proportionnelle des 26 minutes */
+.reel{display:flex;gap:4px;height:64px;margin-bottom:3.5rem}
+.reel button{
+  position:relative;flex:var(--m) 1 0;min-width:0;border:0;cursor:pointer;padding:.6rem .7rem;
+  background:var(--bg3);border-radius:3px;text-align:left;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;
+  transition:background .35s,transform .35s var(--ease);
+}
+.reel button::before{
+  content:"";position:absolute;inset:0;background:var(--gold);transform:scaleY(0);transform-origin:bottom;
+  transition:transform .45s var(--ease);z-index:0;
+}
+.reel button > *{position:relative;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reel button small{font-size:.7rem;color:var(--mute);letter-spacing:.06em}
+.reel button b{font:500 .8rem var(--sans)}
+.reel button:hover,.reel button.active{transform:translateY(-4px)}
+.reel button:hover::before,.reel button.active::before{transform:none}
+.reel button:hover small,.reel button.active small,
+.reel button:hover b,.reel button.active b{color:var(--bg)}
+.js .reel button{transform:scaleX(0);transform-origin:left}
+.js .reel.in button{transform:none;transition:transform .9s var(--ease),background .35s}
+.js .reel.in button:hover,.js .reel.in button.active{transform:translateY(-4px)}
+.js .reel.in button:nth-child(2){transition-delay:.08s}
+.js .reel.in button:nth-child(3){transition-delay:.16s}
+.js .reel.in button:nth-child(4){transition-delay:.24s}
+.js .reel.in button:nth-child(5){transition-delay:.32s}
+.js .reel.in button:nth-child(6){transition-delay:.40s}
+
+/* Liste verticale avec ligne qui se remplit */
+.tl{list-style:none;padding:0;position:relative;max-width:820px;--p:0}
+.tl::before,.tl::after{content:"";position:absolute;left:5.5rem;top:0;bottom:0;width:1px;background:var(--line)}
+.tl::after{background:var(--gold);transform-origin:top;transform:scaleY(var(--p))}
+.tl li{display:grid;grid-template-columns:5.5rem 1fr;gap:0 2.5rem;padding:1.4rem 0;position:relative;transition:opacity .4s}
+.tl li::before{
+  content:"";position:absolute;left:calc(5.5rem - 5px);top:2rem;width:11px;height:11px;border-radius:50%;z-index:1;
+  background:var(--bg);border:1px solid var(--gold);transition:background .4s,box-shadow .4s;
+}
+.tl li.active::before{background:var(--gold);box-shadow:0 0 0 6px var(--gold-soft)}
+.tl time{font:300 2rem/1 var(--serif);color:var(--gold);padding-top:.6rem;font-variant-numeric:tabular-nums}
+.tl time small{font:500 .7rem var(--sans);letter-spacing:.1em;color:var(--mute);margin-left:.2rem}
+.tl .idx{font-size:.72rem;letter-spacing:.18em;color:var(--mute)}
+.tl h3{font:400 1.6rem/1.2 var(--serif);margin:.2rem 0 .3rem}
+.tl p{color:var(--mute);max-width:52ch}
+
+/* --- Archive --- */
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
+.chip{
+  background:none;border:1px solid var(--line);color:var(--mute);
+  padding:.5rem 1.1rem;border-radius:99px;cursor:pointer;font-size:.85rem;
+  transition:border-color .3s,color .3s,background .3s;
+}
+.chip:hover{border-color:var(--gold);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.chip sup{font-size:.65rem;margin-left:.2rem;opacity:.7}
+
+/* Grille "mosaïque" : fonctionne avec n'importe quel nombre d'éléments */
+.grid{list-style:none;padding:0;columns:3 280px;column-gap:1rem}
+.grid li{break-inside:avoid;margin-bottom:1rem}
+.js .grid li{opacity:0;transform:translateY(30px) scale(.98);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .grid li.in{opacity:1;transform:none}
+
+.item{
+  position:relative;display:block;width:100%;aspect-ratio:var(--ratio,4/3);
+  border:0;border-radius:4px;overflow:hidden;cursor:pointer;padding:0;text-align:left;
+  background:
+    linear-gradient(135deg,hsl(var(--h) 28% 22%),hsl(var(--h) 30% 10%)),
+    var(--bg2);
+}
+/* Motif quand l'image manque */
+.item::before{
+  content:"";position:absolute;inset:0;opacity:.35;
+  background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.035) 14px 15px);
+}
+.item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s}
+.item .icon{
+  position:absolute;inset:0;display:grid;place-items:center;color:rgba(238,235,227,.35);
+}
+.item .icon svg{width:34px;height:34px}
+.item .shade{position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(5,10,14,.85));transition:opacity .5s}
+.item .cap{
+  position:absolute;left:0;right:0;bottom:0;padding:1rem 1.1rem;
+  display:flex;justify-content:space-between;align-items:end;gap:1rem;
+}
+.item .cap b{font:400 1.05rem/1.3 var(--serif)}
+.item .cap small{display:block;font-size:.72rem;color:var(--mute);letter-spacing:.06em;margin-top:.2rem;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease),opacity .5s}
+.item .arrow{
+  flex-shrink:0;width:36px;height:36px;border-radius:50%;border:1px solid rgba(238,235,227,.4);
+  display:grid;place-items:center;transform:scale(.6) rotate(-45deg);opacity:0;transition:all .5s var(--ease);
+}
+.item .arrow svg{width:14px;height:14px}
+.item .tag{
+  position:absolute;top:.9rem;left:.9rem;display:flex;align-items:center;gap:.4rem;
+  background:rgba(5,10,14,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .6rem;border-radius:99px;
+}
+.item .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+.item:hover img,.item:focus-visible img{transform:scale(1.07)}
+.item:hover .cap small,.item:focus-visible .cap small{max-height:2rem;opacity:1}
+.item:hover .arrow,.item:focus-visible .arrow{opacity:1;transform:none;background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.empty{color:var(--mute)}
+
+/* --- Visionneuse --- */
+dialog{
+  border:0;padding:0;background:transparent;color:var(--ink);
+  width:min(1100px,94vw);max-width:none;max-height:94vh;overflow:visible;
+}
+dialog[open]{animation:pop .5s var(--ease)}
+dialog::backdrop{background:rgba(4,8,11,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(10px)}}
+.lb-media{display:grid;place-items:center;min-height:240px;background:#000;border-radius:4px;overflow:hidden}
+.lb-media img,.lb-media video{max-height:78vh;width:auto;margin:auto;animation:fade .5s var(--ease)}
+.lb-media iframe{width:100%;aspect-ratio:16/9;border:0}
+.lb-missing{color:var(--mute);padding:3rem;text-align:center}
+.lb-bar{display:flex;align-items:center;gap:1rem;padding:1rem 0 0}
+.lb-cap{flex:1;min-width:0}
+.lb-cap b{display:block;font:400 1.15rem var(--serif)}
+.lb-cap small{color:var(--mute)}
+.lb-count{color:var(--mute);font-size:.85rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.icon-btn{
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;
+  display:grid;place-items:center;transition:border-color .3s,background .3s,color .3s;
+}
+.icon-btn:hover{border-color:var(--gold);background:var(--gold);color:var(--bg)}
+.icon-btn svg{width:16px;height:16px}
+dialog.single .lb-nav{display:none}
+
+/* =========================================================
+   8. PIED DE PAGE
+   ========================================================= */
+footer{border-top:1px solid var(--line);padding:4rem 0 2.5rem;overflow:hidden}
+.foot-title{
+  font:300 clamp(2.8rem,11vw,9rem)/.9 var(--serif);letter-spacing:-.03em;color:var(--bg3);
+  margin-bottom:3rem;white-space:nowrap;
+}
+.foot-title em{color:var(--gold);opacity:.55}
+.foot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;color:var(--mute);font-size:.9rem}
+.foot-grid h4{font:600 .72rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink);margin-bottom:.6rem}
+.foot-grid a{text-decoration:none;border-bottom:1px solid var(--line);transition:color .3s,border-color .3s}
+.foot-grid a:hover{color:var(--gold);border-color:var(--gold)}
+
+/* =========================================================
+   9. RESPONSIVE
+   ========================================================= */
+@media (max-width:900px){
+  .hero-bottom,.head,.about{grid-template-columns:1fr}
+  .hero-bottom{gap:2rem}
+  .filters{justify-content:flex-start}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  :root{--nav-h:58px}
+  .nav ul{gap:1.1rem;font-size:.8rem}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .stat{padding-bottom:1rem}
+  .reel{height:48px}
+  .reel button{padding:.4rem}
+  .reel button b{display:none}
+  .tl::before,.tl::after{left:3.6rem}
+  .tl li{grid-template-columns:3.6rem 1fr;gap:0 1.4rem}
+  .tl li::before{left:calc(3.6rem - 5px)}
+  .tl time{font-size:1.5rem}
+  .tl h3{font-size:1.3rem}
+  .facts div{grid-template-columns:1fr;gap:.1rem}
+  .film:has(.film-ph){aspect-ratio:4/3}
+  .rec{left:20px;top:18px}.tc{right:20px;bottom:16px}
+  .corner{display:none}
+  .play{width:68px;height:68px}
+  .foot-grid{grid-template-columns:1fr}
+  .lb-bar{flex-wrap:wrap}
+  .lb-cap{flex-basis:100%;order:-1}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal,.js .grid li,.js .reel button,.js .hero h1 .line > span,.js .hero .fade{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">L’Ajal <span>·</span> protège de la mort</a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="#film">Documentaire</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#archive">Archive</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <!-- ===================== HERO ===================== -->
+  <div class="hero" id="top">
+    <div class="glow" aria-hidden="true"><i></i><i></i></div>
+    <div class="wrap">
+      <p class="eyebrow fade">Documentaire testimonial · 2026-2027</p>
+      <div class="ar fade" lang="ar" dir="rtl">د. يوسف بوعبد الله</div>
+      <h1>
+        <span class="line"><span>L’Ajal protège</span></span>
+        <span class="line"><span>de la <em>mort</em></span></span>
+      </h1>
+
+      <div class="hero-bottom">
+        <div class="fade late">
+          <p class="lead">Les cinq missions humanitaires du Pr. Youssef Bouabdallah, chirurgien pédiatre marocain, à Gaza entre 2008 et 2025.</p>
+          <div class="btns">
+            <a class="btn fill" href="#film">Découvrir le film
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+            </a>
+            <a class="btn" href="#archive">Parcourir l’archive</a>
+          </div>
+        </div>
+        <div class="stats fade late" id="stats"></div>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"></div>
+  </div>
+
+  <!-- Bandeau défilant (texte dupliqué par le script) -->
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+  <!-- ===================== DOCUMENTAIRE ===================== -->
+  <section id="film" aria-labelledby="film-title">
+    <span class="num" aria-hidden="true">01</span>
+    <div class="wrap">
+      <div class="head">
+        <div class="reveal">
+          <p class="eyebrow">Le documentaire</p>
+          <h2 id="film-title">Un court métrage <em>testimonial</em></h2>
+        </div>
+        <p class="sub reveal" data-delay="1">Moins de 30 minutes. Projet de fin d’études, en préproduction (2026-2027).</p>
+      </div>
+
+      <div class="film reveal" id="filmBox">
+        <div class="film-ph">
+          <span class="corner c-tl"></span><span class="corner c-tr"></span>
+          <span class="corner c-bl"></span><span class="corner c-br"></span>
+          <span class="rec">PRÉPRODUCTION</span>
+          <span class="tc" id="timecode">00:00:00:00</span>
+          <div>
+            <div class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
+            <p><strong>Bientôt disponible</strong>Le teaser et le film seront publiés ici.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PARCOURS ===================== -->
+  <section id="parcours" aria-labelledby="parcours-title" style="background:var(--bg2)">
+    <span class="num" aria-hidden="true">02</span>
+    <div class="wrap">
+      <div class="head">
+        <div class="reveal">
+          <p class="eyebrow">Parcours</p>
+          <h2 id="parcours-title">Le témoin <em>et</em> le film</h2>
+        </div>
+        <p class="sub reveal" data-delay="1">Les informations biographiques détaillées seront validées avec le Pr. Bouabdallah avant publication.</p>
+      </div>
+
+      <div class="about">
+        <div class="reveal">
+          <p>Le Pr. Youssef Bouabdallah est chirurgien pédiatre au CHU Hassan II de Fès. Il a effectué cinq missions humanitaires à Gaza entre 2008 et 2025. Son témoignage est le fil conducteur du documentaire.</p>
+          <p>Le film suit quatre récits humains, d’un enfant sauvé après un incident impliquant un ballon piégé jusqu’à un adieu à la porte d’un hôpital assiégé.</p>
+          <blockquote class="quote">Derrière chaque chiffre de guerre, il y a une vie, une dignité et une mémoire.</blockquote>
+        </div>
+        <dl class="facts reveal" data-delay="2" id="facts"></dl>
+      </div>
+
+      <div class="structure">
+        <div class="head">
+          <div class="reveal">
+            <p class="eyebrow">Structure du film</p>
+            <h2><span id="totalDuration">26</span> minutes, <em>six</em> temps</h2>
+          </div>
+          <p class="sub reveal" data-delay="1">Durée prévisionnelle. Les deux récits intermédiaires seront détaillés après validation avec le médecin.</p>
+        </div>
+        <div class="reel reveal-reel" id="reel" role="list" aria-label="Répartition de la durée"></div>
+        <ol class="tl" id="timeline"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ARCHIVE ===================== -->
+  <section id="archive" aria-labelledby="archive-title">
+    <span class="num" aria-hidden="true">03</span>
+    <div class="wrap">
+      <div class="head">
+        <div class="reveal">
+          <p class="eyebrow">Archive</p>
+          <h2 id="archive-title">Images <em>de</em> mission</h2>
+          <p class="sub" style="margin-top:1rem">Photos et vidéos de la mission. Cliquez sur un élément pour l’agrandir.</p>
+        </div>
+        <div class="filters reveal" data-delay="1" id="filters" role="group" aria-label="Filtrer par type"></div>
+      </div>
+      <ul class="grid" id="grid"></ul>
+      <noscript><p class="sub">Activez JavaScript pour afficher l’archive.</p></noscript>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-title" aria-hidden="true">L’Ajal <em>·</em> الأجل</p>
+    <div class="foot-grid">
+      <div>
+        <h4>Projet</h4>
+        <p>Projet de fin d’études, Master 2 Ingénierie Multimédia et Créativité Numérique, Université Ibn Tofail, 2026-2027.</p>
+      </div>
+      <div>
+        <h4>Équipe</h4>
+        <p>Production : Mouad El Foudali<br>Partenariats : Salma Ouchiare<br><a href="mailto:Salma.ouchiare@uit.ac.ma">Salma.ouchiare@uit.ac.ma</a></p>
+      </div>
+      <div>
+        <h4>Droits</h4>
+        <p>Les images d’archives sont utilisées après vérification de leur origine et de leurs droits.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== VISIONNEUSE ===================== -->
+<dialog id="lb" aria-label="Aperçu du média">
+  <div class="lb-media" id="lbMedia"></div>
+  <div class="lb-bar">
+    <div class="lb-cap" id="lbCap"></div>
+    <span class="lb-count lb-nav" id="lbCount"></span>
+    <button class="icon-btn lb-nav" id="lbPrev" type="button" aria-label="Précédent">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 8H2M7 3L2 8l5 5"/></svg>
+    </button>
+    <button class="icon-btn lb-nav" id="lbNext" type="button" aria-label="Suivant">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+    </button>
+    <button class="icon-btn" id="lbClose" type="button" aria-label="Fermer">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg>
+    </button>
+  </div>
+</dialog>
+
+<script>
+/* ======================================================================
+   CONFIGURATION : modifiez seulement cette partie
+   ----------------------------------------------------------------------
+   Règles pour éviter les erreurs au déploiement :
+   - Chemins RELATIFS uniquement : "media/photos/photo-01.jpg"
+     (jamais "C:/Users/..." ni "/media/...")
+   - Noms de fichiers en minuscules, sans espaces ni accents.
+   - Le nom doit être IDENTIQUE au fichier réel : sur Vercel / GitHub,
+     "Photo-01.JPG" et "photo-01.jpg" sont deux fichiers différents.
+   - Le fichier principal doit s'appeler index.html (minuscules).
+   ====================================================================== */
+const CONFIG = {
+
+  // Documentaire principal
+  // type: "youtube" (ID ou lien complet), "file" (chemin .mp4) ou "" si pas encore prêt
+  film: { type: "", src: "", poster: "" },
+  // ex: { type: "youtube", src: "https://youtu.be/XXXXXXXXXXX" }
+  // ex: { type: "file", src: "media/videos/teaser.mp4", poster: "media/photos/teaser.jpg" }
+
+  // Chiffres clés du hero (value = nombre, il s'anime tout seul)
+  stats: [
+    { value: 5,  label: "Missions" },
+    { value: 17, label: "Années" },
+    { value: 4,  label: "Récits" },
+    { value: "duration", label: "Minutes" }   // "duration" = total calculé depuis timeline
+  ],
+
+  // Mots du bandeau défilant
+  marquee: ["Une vie", "Une dignité", "Une mémoire", "Gaza", "2008-2025", "Cinq missions"],
+
+  facts: [
+    ["Titre", "L’Ajal protège de la mort"],
+    ["Genre", "Documentaire testimonial"],
+    ["Durée", "Moins de 30 minutes"],
+    ["Période", "2008-2025, cinq missions"],
+    ["Lieu", "Gaza, Palestine"],
+    ["Témoin", "Pr. Youssef Bouabdallah, chirurgien pédiatre, CHU Hassan II de Fès"],
+    ["Production", "Équipe étudiante, Université Ibn Tofail"]
+  ],
+
+  // minutes: nombre uniquement. Le total se calcule tout seul.
+  timeline: [
+    { minutes: 2, title: "Introduction", text: "Présentation du sujet et entrée dans l’univers du documentaire." },
+    { minutes: 4, title: "Présentation du témoin", text: "Parcours du médecin et présentation des cinq missions." },
+    { minutes: 7, title: "Premier et deuxième récits", text: "Deux histoires humaines issues des missions." },
+    { minutes: 5, title: "Troisième récit", text: "Témoignage et expérience médicale." },
+    { minutes: 6, title: "Quatrième récit", text: "L’adieu à la porte d’un hôpital assiégé." },
+    { minutes: 2, title: "Conclusion", text: "Réflexion sur la vie, la mémoire et l’engagement humanitaire." }
+  ],
+
+  // kind: "photo" ou "video"
+  // Photo : src = image
+  // Vidéo locale : src = .mp4, poster = image de couverture (optionnel)
+  // Vidéo YouTube : youtube = ID ou lien complet (src inutile)
+  archive: [
+    { kind: "photo", src: "media/photos/photo-01.jpg", title: "Bloc opératoire", credit: "Illustration provisoire" },
+    { kind: "photo", src: "media/photos/photo-02.jpg", title: "Consultation pédiatrique", credit: "Illustration provisoire" },
+    { kind: "photo", src: "media/photos/photo-03.jpg", title: "Rameau d’olivier", credit: "Illustration provisoire" },
+    { kind: "video", src: "media/videos/video-01.mp4", poster: "media/photos/video-01.jpg", title: "Extrait vidéo 1", credit: "Vidéo provisoire" },
+    { kind: "photo", src: "media/photos/photo-04.jpg", title: "Hôpital de nuit", credit: "Illustration provisoire" },
+    { kind: "photo", src: "media/photos/photo-05.jpg", title: "Solidarité et soin", credit: "Illustration provisoire" },
+    { kind: "video", src: "media/videos/video-02.mp4", poster: "media/photos/video-02.jpg", title: "Extrait vidéo 2", credit: "Vidéo provisoire" },
+    { kind: "photo", src: "media/photos/photo-06.jpg", title: "Mémoire et silence", credit: "Illustration provisoire" }
+    // { kind: "video", youtube: "https://youtu.be/XXXXXXXXXXX", title: "Extrait YouTube", credit: "Source" }
+  ]
+};
+/* ====================================================================== */
+
+
+/* ---------- Outils ---------- */
+const $  = (sel) => document.querySelector(sel);
+const $$ = (sel) => [...document.querySelectorAll(sel)];
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => (
+  { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+));
+
+function youtubeId(value) {
+  const m = String(value).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+  return m ? m[1] : String(value).trim();
+}
+
+const ICONS = {
+  photo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>`,
+  video: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg>`,
+  arrow: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg>`
+};
+
+const TOTAL = CONFIG.timeline.reduce((sum, t) => sum + Number(t.minutes || 0), 0);
+
+
+/* ---------- 1. Hero : chiffres clés ---------- */
+$("#stats").innerHTML = CONFIG.stats.map((s) => {
+  const value = s.value === "duration" ? TOTAL : Number(s.value);
+  return `<div class="stat"><b data-count="${value}">${value}</b><span>${esc(s.label)}</span></div>`;
+}).join("");
+
+function countUp(el) {
+  const target = Number(el.dataset.count);
+  if (reduceMotion) return;
+  const start = performance.now(), dur = 1600;
+  (function tick(now) {
+    const p = Math.min((now - start) / dur, 1);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(tick);
+  })(start);
+}
+setTimeout(() => $$("[data-count]").forEach(countUp), 900);
+
+// Projecteur qui suit la souris
+$(".hero").addEventListener("pointermove", (e) => {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+});
+
+
+/* ---------- 2. Bandeau défilant ---------- */
+const words = CONFIG.marquee.map((w) => `<span>${esc(w)}</span><span class="dot">✦</span>`).join("");
+$("#marquee").innerHTML = words + words; // dupliqué pour une boucle sans saut
+
+
+/* ---------- 3. Documentaire ---------- */
+(function renderFilm() {
+  const { type, src, poster } = CONFIG.film;
+  const box = $("#filmBox");
+
+  if (src && type === "youtube") {
+    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId(src))}"
+      title="Documentaire : L’Ajal protège de la mort"
+      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+      allowfullscreen loading="lazy"></iframe>`;
+    return;
+  }
+  if (src && type === "file") {
+    box.innerHTML = `<video src="${esc(src)}" ${poster ? `poster="${esc(poster)}"` : ""} controls preload="metadata" playsinline></video>`;
+    return;
+  }
+
+  // Pas de film : timecode qui tourne (25 images/seconde)
+  if (reduceMotion) return;
+  const tc = $("#timecode"), t0 = performance.now();
+  const pad = (n) => String(n).padStart(2, "0");
+  setInterval(() => {
+    const f = Math.floor((performance.now() - t0) / 40);
+    tc.textContent = `${pad(Math.floor(f / 90000))}:${pad(Math.floor(f / 1500) % 60)}:${pad(Math.floor(f / 25) % 60)}:${pad(f % 25)}`;
+  }, 40);
+})();
+
+
+/* ---------- 4. Fiche + structure ---------- */
+$("#facts").innerHTML = CONFIG.facts
+  .map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`)
+  .join("");
+
+$("#totalDuration").textContent = TOTAL;
+
+$("#reel").innerHTML = CONFIG.timeline.map((t, i) => `
+  <button type="button" role="listitem" style="--m:${Number(t.minutes)}" data-step="${i}"
+    aria-label="${esc(t.title)}, ${Number(t.minutes)} minutes">
+    <small>${Number(t.minutes)} min</small><b>${esc(t.title)}</b>
+  </button>`).join("");
+
+$("#timeline").innerHTML = CONFIG.timeline.map((t, i) => `
+  <li class="reveal" id="step-${i}">
+    <time datetime="PT${Number(t.minutes)}M">${Number(t.minutes)}<small>MIN</small></time>
+    <div>
+      <span class="idx">${String(i + 1).padStart(2, "0")} / ${String(CONFIG.timeline.length).padStart(2, "0")}</span>
+      <h3>${esc(t.title)}</h3>
+      <p>${esc(t.text)}</p>
+    </div>
+  </li>`).join("");
+
+// Clic sur un segment de la barre = descend à l'étape
+$("#reel").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-step]");
+  if (b) $("#step-" + b.dataset.step).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+});
+
+
+/* ---------- 5. Archive ---------- */
+const LABELS = { all: "Tout", photo: "Photos", video: "Vidéos" };
+const RATIOS = ["4/5", "4/3", "1/1", "3/4", "16/10", "4/3"]; // formats variés pour la mosaïque
+const HUES   = [200, 32, 190, 18, 210, 40];                   // couleurs des cases sans image
+let filter = "all";
+let visible = [];
+
+function thumbnailOf(item) {
+  if (item.kind === "photo") return item.src;
+  if (item.poster) return item.poster;
+  if (item.youtube) return `https://i.ytimg.com/vi/${youtubeId(item.youtube)}/hqdefault.jpg`;
+  return "";
+}
+
+function renderFilters() {
+  const counts = { all: CONFIG.archive.length, photo: 0, video: 0 };
+  CONFIG.archive.forEach((a) => { counts[a.kind] = (counts[a.kind] || 0) + 1; });
+  const useful = counts.photo > 0 && counts.video > 0;
+  $("#filters").hidden = !useful;
+  if (!useful) return;
+  $("#filters").innerHTML = Object.entries(LABELS).map(([key, label]) =>
+    `<button class="chip" type="button" data-k="${key}" aria-pressed="${filter === key}">${label}<sup>${counts[key]}</sup></button>`
+  ).join("");
+}
+
+function renderGrid() {
+  visible = CONFIG.archive.filter((a) => filter === "all" || a.kind === filter);
+  if (!visible.length) {
+    $("#grid").innerHTML = `<li class="empty in">Aucun élément pour le moment.</li>`;
+    return;
+  }
+  $("#grid").innerHTML = visible.map((a, i) => {
+    const thumb = thumbnailOf(a);
+    const ratio = a.kind === "video" ? "16/9" : RATIOS[i % RATIOS.length];
+    const hue = HUES[CONFIG.archive.indexOf(a) % HUES.length];
+    return `<li>
+      <button class="item" type="button" data-i="${i}" style="--ratio:${ratio};--h:${hue}" aria-label="Ouvrir : ${esc(a.title)}">
+        <span class="icon" aria-hidden="true">${ICONS[a.kind] || ICONS.photo}</span>
+        ${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy" decoding="async">` : ""}
+        <span class="shade"></span>
+        ${a.kind === "video" ? `<span class="tag">Vidéo</span>` : ""}
+        <span class="cap">
+          <span><b>${esc(a.title)}</b>${a.credit ? `<small>${esc(a.credit)}</small>` : ""}</span>
+          <span class="arrow" aria-hidden="true">${ICONS.arrow}</span>
+        </span>
+      </button>
+    </li>`;
+  }).join("");
+
+  // Apparition en cascade
+  $$("#grid li").forEach((li, i) => {
+    li.style.transitionDelay = `${(i % 6) * 70}ms`;
+    observer.observe(li);
+  });
+}
+
+// Image introuvable : on la retire, le motif et l'icône restent visibles
+$("#grid").addEventListener("error", (e) => {
+  if (e.target.tagName === "IMG") e.target.remove();
+}, true);
+
+$("#filters").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-k]");
+  if (!btn || btn.dataset.k === filter) return;
+  filter = btn.dataset.k;
+  renderFilters();
+  renderGrid();
+});
+
+
+/* ---------- 6. Visionneuse ---------- */
+const lb = $("#lb");
+let current = 0;
+
+function mediaHTML(a) {
+  if (a.kind === "photo") {
+    return `<img src="${esc(a.src)}" alt="${esc(a.title)}" onerror="this.outerHTML='<p class=lb-missing>Image introuvable : vérifiez le chemin du fichier.</p>'">`;
+  }
+  if (a.youtube) {
+    return `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId(a.youtube))}?autoplay=1"
+      title="${esc(a.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  }
+  return `<video src="${esc(a.src)}" ${a.poster ? `poster="${esc(a.poster)}"` : ""} controls autoplay playsinline></video>`;
+}
+
+function show(i) {
+  current = (i + visible.length) % visible.length;
+  const a = visible[current];
+  $("#lbMedia").innerHTML = mediaHTML(a);
+  $("#lbCap").innerHTML = `<b>${esc(a.title)}</b>${a.credit ? `<small>${esc(a.credit)}</small>` : ""}`;
+  $("#lbCount").textContent = `${String(current + 1).padStart(2, "0")} / ${String(visible.length).padStart(2, "0")}`;
+  lb.classList.toggle("single", visible.length < 2);
+}
+
+$("#grid").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-i]");
+  if (!btn) return;
+  show(Number(btn.dataset.i));
+  lb.showModal();
+});
+$("#lbPrev").addEventListener("click", () => show(current - 1));
+$("#lbNext").addEventListener("click", () => show(current + 1));
+$("#lbClose").addEventListener("click", () => lb.close());
+lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+lb.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "VIDEO") return;
+  if (e.key === "ArrowLeft") show(current - 1);
+  if (e.key === "ArrowRight") show(current + 1);
+});
+lb.addEventListener("close", () => { $("#lbMedia").innerHTML = ""; });
+
+
+/* ---------- 7. Apparition au défilement ---------- */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add("in");
+    observer.unobserve(entry.target);
+  });
+}, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+$$(".reveal, .reveal-reel").forEach((el) => observer.observe(el));
+renderFilters();
+renderGrid();
+
+
+/* ---------- 8. Défilement : menu, barre de progression, chronologie ---------- */
+const nav = $("#nav"), bar = $("#progress"), tl = $("#timeline");
+const steps = $$("#timeline li"), reelBtns = $$("#reel button");
+let lastY = 0, ticking = false;
+
+function onScroll() {
+  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+
+  bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+
+  nav.classList.toggle("solid", y > 40);
+  nav.classList.toggle("hide", y > lastY && y > innerHeight * 0.8);
+  lastY = y;
+
+  // Ligne dorée de la chronologie + étape active
+  const r = tl.getBoundingClientRect(), mid = innerHeight * 0.55;
+  tl.style.setProperty("--p", Math.min(Math.max((mid - r.top) / r.height, 0), 1));
+  let active = -1;
+  steps.forEach((li, i) => { if (li.getBoundingClientRect().top < mid) active = i; });
+  steps.forEach((li, i) => li.classList.toggle("active", i <= active));
+  reelBtns.forEach((b, i) => b.classList.toggle("active", i === active));
+
+  ticking = false;
+}
+addEventListener("scroll", () => {
+  if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+}, { passive: true });
+onScroll();
+
+// Lien du menu actif
+const navLinks = $$(".nav ul a");
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    navLinks.forEach((link) => {
+      if (link.hash === "#" + entry.target.id) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+$$("main section[id]").forEach((s) => sectionObserver.observe(s));
+</script>
+</body>
+</html>
